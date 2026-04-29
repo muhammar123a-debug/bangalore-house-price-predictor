@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>House Price Prediction</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        body { 
+            background-color: #121212; 
+            color: white !important; 
+            min-height: 100vh; 
+            display: flex; 
+            align-items: center; 
+        }
+        .card { 
+            background-color: #1e1e1e; 
+            border: 1px solid #333; 
+            border-radius: 12px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.5);
+        }
+        label, h1, h3 { color: white !important; }
+        .form-control, .form-select { 
+            background-color: #2b2b2b; 
+            color: white !important; 
+            border: 1px solid #444; 
+        }
+        .form-control:focus, .form-select:focus { 
+            background-color: #333; 
+            color: white !important;
+            border-color: #0d6efd;
+            box-shadow: none;
+        }
+        .btn-primary { background-color: #0d6efd; border: none; font-weight: bold; }
+        option { background-color: #2b2b2b; color: white; }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-md-8 col-lg-6">
+                <div class="card">
+                    <div class="card-header text-center border-secondary">
+                        <h1 class="py-2">House Price Prediction</h1>
+                    </div>
+                    <div class="card-body p-4">
+                        <form action="/predict" method="POST">
+                            <div class="row g-3">
+                                <div class="col-12">
+                                    <label class="form-label"><b>Select Location:</b></label>
+                                    <select class="form-control" name="location" required>
+                                        <option value="" disabled selected>Choose a location...</option>
+                                        {% for loc in locations %}
+                                            <option value="{{ loc }}">{{ loc }}</option>
+                                        {% endfor %}
+                                    </select>
+                                </div>
+
+                                <div class="col-md-6">
+                                    <label class="form-label"><b>BHK:</b></label>
+                                    <input type="number" class="form-control" name="bhk" placeholder="e.g. 2" required>
+                                </div>
+
+                                <div class="col-md-6">
+                                    <label class="form-label"><b>Bathrooms:</b></label>
+                                    <input type="number" class="form-control" name="bath" placeholder="e.g. 2" required>
+                                </div>
+
+                                <div class="col-12">
+                                    <label class="form-label"><b>Total Square Feet:</b></label>
+                                    <input type="number" class="form-control" name="total_sqft" placeholder="e.g. 1200" required>
+                                </div>
+
+                                <div class="col-12 text-center mt-4">
+                                    <button type="submit" class="btn btn-primary w-100">Predict Price</button>
+                                </div>
+                            </div>
+                        </form>
+
+                        {% if prediction %}
+                        <div class="mt-4 text-center border-top border-secondary pt-3">
+                            <h3>Estimated Price: <span style="color: #00ff88;">₹ {{ prediction }} Lakhs</span></h3>
+                        </div>
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+  </body>
+</html>
